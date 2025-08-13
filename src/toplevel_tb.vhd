@@ -62,6 +62,16 @@ begin
     wait for 10 us;
     -- TODO : in here, write some code to create PSEN signals which will rotate the the ADC_CLK a full 360 degrees from 
     -- its starting location.  Then stop rotating.
+    for i in 0 to 229 loop
+        -- PSEN pulse
+        PSEN <= '1';
+        wait until rising_edge(psclk);
+        PSEN <= '0';
+    
+        -- wait for MMCM
+        wait until PSDONE = '1';
+        wait until PSDONE = '0';
+      end loop;
     wait; 
  end process;
 
